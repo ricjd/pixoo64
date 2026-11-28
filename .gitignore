@@ -1,0 +1,8 @@
+.venv/
+config.json
+state.json
+preview.png
+*.log
+igdb_cache.json
+__pycache__/
+HANDOFF.md

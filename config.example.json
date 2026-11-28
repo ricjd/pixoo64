@@ -1,0 +1,14 @@
+{
+  "pixoo_ip": "pixoo.home.arpa",
+  "ps5_ip": "ps5.home.arpa",
+  "psn_npsso": "",
+  "clock_24h": true,
+  "brightness": 80,
+  "ps5_poll_seconds": 5,
+  "psn_poll_seconds": 30,
+  "art_overrides": {},
+  "igdb_client_id": "",
+  "igdb_client_secret": "",
+  "art_source": "psn",
+  "art_brightness": 0.95
+}
