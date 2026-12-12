@@ -25,12 +25,12 @@ cat > "$PLIST" <<PL
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>10</integer>
-  <key>StandardOutPath</key><string>$DIR/pixoo_ps5.log</string>
-  <key>StandardErrorPath</key><string>$DIR/pixoo_ps5.log</string>
+  <key>StandardOutPath</key><string>$DIR/pixoo_ps5.err.log</string>
+  <key>StandardErrorPath</key><string>$DIR/pixoo_ps5.err.log</string>
 </dict></plist>
 PL
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
-echo "Installed. Logs: tail -f $DIR/pixoo_ps5.log"
+echo "Installed. Logs: tail -f $DIR/pixoo_ps5.log  (crashes: $DIR/pixoo_ps5.err.log)"
 echo "Stop:  launchctl bootout gui/$(id -u)/$LABEL"

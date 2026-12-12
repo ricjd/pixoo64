@@ -17,7 +17,7 @@ How it works:
    https://ca.account.sony.com/api/v1/ssocookie and copy the `npsso` value into `config.json` → `psn_npsso`.
    It lasts about 2 months; when the game name disappears, grab a new one. Treat it like a password.
 2. `cp config.example.json config.json`, then set `pixoo_ip` and `ps5_ip` to the devices' IP addresses or local names. Give both a DHCP reservation so they don't change. If `ps5_ip` is blank, it falls back to a broadcast search.
-3. On an always-on Mac: `./install.sh`. It creates `.venv`, installs a LaunchAgent (`com.pixoo64.ps5`) that runs at login and restarts if it crashes, and logs to `pixoo_ps5.log`. Stop it with `launchctl bootout gui/$(id -u)/com.pixoo64.ps5`.
+3. On an always-on Mac: `./install.sh`. It creates `.venv`, installs a LaunchAgent (`com.pixoo64.ps5`) that runs at login and restarts if it crashes, and logs to `pixoo_ps5.log` (rotated at 1 MB, three old files kept, so about 4 MB at most). Anything printed outside the logger, such as a crash at startup, goes to `pixoo_ps5.err.log`. Stop it with `launchctl bootout gui/$(id -u)/com.pixoo64.ps5`.
 
 Notes:
 - It's a LaunchAgent, so it runs only while a user is logged in, and the Mac shouldn't sleep. With FileVault on, log in after a restart.

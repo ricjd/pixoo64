@@ -15,6 +15,7 @@ import base64
 import io
 import json
 import logging
+import logging.handlers
 import socket
 import sys
 import time
@@ -454,8 +455,22 @@ def save_state(state: dict):
     STATE_PATH.write_text(json.dumps(state))
 
 
+LOG_PATH = HERE / "pixoo_ps5.log"
+LOG_MAX_BYTES = 1_000_000   # rotate at ~1 MB
+LOG_BACKUPS = 3             # keep pixoo_ps5.log.1 .. .3, so at most ~4 MB in all
+
+
+def setup_logging():
+    handlers: list[logging.Handler] = [
+        logging.handlers.RotatingFileHandler(LOG_PATH, maxBytes=LOG_MAX_BYTES, backupCount=LOG_BACKUPS)
+    ]
+    if sys.stderr.isatty():  # running by hand: also echo to the terminal
+        handlers.append(logging.StreamHandler())
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=handlers)
+
+
 def main():
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    setup_logging()
     cfg = json.loads(CONFIG_PATH.read_text())
     pixoo = Pixoo(cfg["pixoo_ip"], cfg.get("brightness"))
     ps5_ip = cfg.get("ps5_ip") or None
