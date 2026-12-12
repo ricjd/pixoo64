@@ -461,6 +461,8 @@ def main():
     ps5_ip = cfg.get("ps5_ip") or None
     poll_s = cfg.get("ps5_poll_seconds", 5)
     psn_poll_s = cfg.get("psn_poll_seconds", 30)
+    # If the same game reappears within this many seconds, keep its original play timer.
+    resume_s = cfg.get("resume_grace_seconds", 600)
 
     psn: PSN | None = None
     npsso = (cfg.get("psn_npsso") or "").strip()
@@ -510,7 +512,15 @@ def main():
                         title, icon = psn.now_playing()
                         if title != state.get("title"):
                             log.info("Now playing: %s", title or "(nothing)")
-                            state["title"], state["icon"], state["title_since"] = title, icon, now
+                            since = now
+                            if state.get("title"):
+                                # Remember the game that just ended so a brief PSN blip can resume it.
+                                state["prev"] = {"title": state["title"], "since": state["title_since"], "ended": now}
+                            prev = state.get("prev") or {}
+                            if title and title == prev.get("title") and now - prev["ended"] <= resume_s:
+                                since = prev["since"]
+                                log.info("Resumed timer for %s (gap %ds)", title, now - prev["ended"])
+                            state["title"], state["icon"], state["title_since"] = title, icon, since
                             state["art"] = resolve_art(title, icon, cfg, igdb)
                         save_state(state)
                     except Exception as e:  # noqa: BLE001
